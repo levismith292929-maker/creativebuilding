@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "creativebuilding",
+  "version": "${version}",
+  "name": "Creative Building",
+  "description": "Selection, scaling, and movement tools for creative building.",
+  "authors": ["levismith292929-maker"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.creativebuilding.CreativeBuilding"],
+    "client": ["dev.creativebuilding.client.CreativeBuildingClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
