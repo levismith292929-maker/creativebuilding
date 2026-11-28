@@ -38,8 +38,8 @@ public final class CreativeBuildingClient implements ClientModInitializer {
             if (held.is(ModItems.SELECTION_WAND)) {
                 if (use && !previousUse && shift) {
                     SelectionState.toggleAirMode();
-                    client.gui.getChat().addMessage(net.minecraft.network.chat.Component.literal(
-                            "Air mode " + (SelectionState.airMode() ? "enabled" : "disabled")));
+                    client.gui.setOverlayMessage(net.minecraft.network.chat.Component.literal(
+                            "Air mode " + (SelectionState.airMode() ? "enabled" : "disabled")), true);
                 }
                 if (attack && !previousAttack && client.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit) {
                     BlockPos pos = hit.getBlockPos();
