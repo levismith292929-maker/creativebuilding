@@ -8,6 +8,18 @@ base {
     archivesName = project.archives_base_name
 }
 
+loom {
+    // Compile the client source set and package it with the main mod.
+    splitEnvironmentSourceSets()
+
+    mods {
+        "creativebuilding" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
 repositories {
     maven { url = "https://maven.fabricmc.net/" }
 }
