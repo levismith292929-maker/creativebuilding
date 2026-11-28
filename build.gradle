@@ -18,10 +18,14 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 }
 
+// Capture the version during configuration so the resource task does not
+// reach back into the Gradle script object while executing.
+def modVersion = project.version.toString()
+
 processResources {
-    inputs.property "version", project.version
+    inputs.property "version", modVersion
     filesMatching("fabric.mod.json") {
-        expand "version": project.version
+        expand "version": modVersion
     }
 }
 
