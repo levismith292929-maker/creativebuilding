@@ -1,17 +1,15 @@
 package dev.creativebuilding.client;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import dev.creativebuilding.ModItems;
 import dev.creativebuilding.selection.SelectionState;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
-
-import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal;
 
 public final class CreativeBuildingClient implements ClientModInitializer {
     private static boolean previousUse;
@@ -20,7 +18,7 @@ public final class CreativeBuildingClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
-                dispatcher.register(literal("desel").executes(context -> {
+                dispatcher.register(ClientCommands.literal("desel").executes(context -> {
                     SelectionState.clear();
                     context.getSource().sendFeedback(net.minecraft.network.chat.Component.literal("Selection cleared."));
                     return 1;
@@ -40,8 +38,8 @@ public final class CreativeBuildingClient implements ClientModInitializer {
             if (held.is(ModItems.SELECTION_WAND)) {
                 if (use && !previousUse && shift) {
                     SelectionState.toggleAirMode();
-                    client.player.displayClientMessage(net.minecraft.network.chat.Component.literal(
-                            "Air mode " + (SelectionState.airMode() ? "enabled" : "disabled")), true);
+                    client.gui.getChat().addMessage(net.minecraft.network.chat.Component.literal(
+                            "Air mode " + (SelectionState.airMode() ? "enabled" : "disabled")));
                 }
                 if (attack && !previousAttack && client.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit) {
                     BlockPos pos = hit.getBlockPos();
